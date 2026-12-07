@@ -25,6 +25,49 @@ YAML/JSON  ->  mauri check  ->  mauri preview --smart  ->  mauri render
 - **`mauri preview --smart`**: escolhe automaticamente os timestamps mais importantes da timeline e monta um contact-sheet PNG em menos de 1 segundo para o agente revisar visualmente.
 - **`mauri render`**: renderiza o vídeo inteiro ou apenas um trecho (`--from / --to`), com suporte a áudio (`--audio`) e fundo transparente (`--alpha`).
 
+## Exemplos
+
+Todos os exemplos abaixo foram renderizados em **1920×1080 @ 60fps** em um Mac Apple Silicon (8 workers + `h264_videotoolbox`), sem navegador ou Chromium:
+
+### 1. Combo Radial — `motion_puro` (fundo `paper_dark_red`)
+Cards arredondados com ícones SVG em layout hexagonal e entrada sequencial com *easing* `ease_out_back`, zero texto.
+
+<p align="center">
+  <img src="assets/demos/02_combo_radial.gif" alt="Exemplo Combo Radial — motion_puro" width="640" />
+</p>
+
+| Cena | Modo | Resolução | Frames | Preview (6 frames) | Render Final (MP4) | Velocidade |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`examples/02_combo_radial.yaml`](examples/02_combo_radial.yaml) | `motion_puro` | 1920×1080 @ 60fps (`4.0s`) | 240 | **0,74s** | **7,32s** | **32,8 fps** (8 workers) |
+
+---
+
+### 2. Camisa + Etiqueta + Chips de Tamanho — `motion_puro` (fundo `paper_light`)
+Ilustração vetorial SVG com sombra projetada, etiqueta `FREE SIZE` entrando em pêndulo (`swing`) com pivô na ponta e fileira de chips (`PP`, `P`, `M`, `G`, `GG`) com mudança de estado e risco diagonal animado.
+
+<p align="center">
+  <img src="assets/demos/03_tamanhos_tag.gif" alt="Exemplo Camisa e Tamanhos — motion_puro" width="640" />
+</p>
+
+| Cena | Modo | Resolução | Frames | Preview (6 frames) | Render Final (MP4) | Velocidade |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`examples/03_tamanhos_tag.yaml`](examples/03_tamanhos_tag.yaml) | `motion_puro` | 1920×1080 @ 60fps (`6.0s`) | 360 | **0,72s** | **8,05s** | **44,7 fps** (8 workers) |
+
+---
+
+### 3. Colagem Editorial com Áudio — `motion_imagem` (fundo `paper_light` + `scanlines`)
+Imagem gerada por IA recortada em PNG transparente + linhas horizontais sutis (`scanlines`) + câmera *slow zoom-in* + palavra-chave `FEMINISMO` sincronizada ao milissegundo com a narração via `faster-whisper` (`t=3.98s`).
+
+<p align="center">
+  <img src="assets/demos/04_feminismo_collage.gif" alt="Exemplo Colagem Feminismo — motion_imagem" width="640" />
+</p>
+
+| Cena | Modo | Resolução | Frames | Preview (6 frames) | Render Final (MP4 + áudio) | Velocidade |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`examples/04_feminismo_collage.yaml`](examples/04_feminismo_collage.yaml) | `motion_imagem` | 1920×1080 @ 60fps (`4.97s`) | 298 | **0,54s** | **7,66s** | **38,9 fps** (8 workers) |
+
+---
+
 ## Modos de Criação
 
 Veja detalhes completos em [`STYLE_GUIDE.md`](STYLE_GUIDE.md):
