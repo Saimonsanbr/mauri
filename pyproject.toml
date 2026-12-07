@@ -1,0 +1,24 @@
+[project]
+name = "mauri"
+version = "0.1.0"
+description = "Native AI-first motion graphics engine and CLI powered by Skia and FFmpeg"
+readme = "README.md"
+authors = [
+    { name = "Saimonsanbr", email = "githubsaimosanbr@yopmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.5.1",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "skia-python>=144.1",
+]
+
+[project.scripts]
+mauri = "mauri.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9.18,<0.10.0"]
+build-backend = "uv_build"

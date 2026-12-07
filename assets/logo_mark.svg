@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Bold minimalist geometric M with crisp architectural legs -->
+  <path d="M58 310 L58 102 C58 92 66 86 76 86 L104 86 C112 86 118 90 123 97 L200 206 L277 97 C282 90 288 86 296 86 L324 86 C334 86 342 92 342 102 L342 310 L292 310 L292 168 L216 274 C208 285 192 285 184 274 L108 168 L108 310 Z" fill="#18181A"/>
+  <!-- Minimalist editorial red keyframe diamond centered above the M valley -->
+  <polygon points="200,56 232,88 200,120 168,88" fill="#D32F2F"/>
+</svg>

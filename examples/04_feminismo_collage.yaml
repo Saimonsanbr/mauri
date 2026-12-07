@@ -1,0 +1,67 @@
+# Exemplo 5: Colagem fotográfica (PNG transparente) + linhas sutis + texto sincronizado com áudio
+video:
+  width: 1920
+  height: 1080
+  fps: 60
+  duration: 4.97
+
+theme:
+  preset: paper_light
+  background: "#FAF8F0"        # Quase branco com leve toque amarelado
+  grid:
+    enabled: false
+  scanlines:
+    enabled: true
+    spacing: 5
+    color: "#1A1A1A"
+    opacity: 0.042
+    stroke_width: 1.0
+  grain:
+    enabled: true
+    intensity: 0.024
+  vignette:
+    enabled: true
+    strength: 0.22
+
+camera:
+  motion: slow_zoom_in
+  amount: 0.055
+
+elements:
+  # Mulher recortada (PNG transparente) centralizada e ancorada na base
+  - type: image
+    id: mulher_bandeira
+    x: 0.50
+    y: 1.00
+    anchor: bottom_center
+    pivot: [0.5, 1.0]
+    src: assets/mulher_bandeira.png
+    width: 550
+    shadow:
+      enabled: true
+      dx: 0
+      dy: 8
+      blur: 18
+      opacity: 0.22
+    enter:
+      effect: scale
+      start: 0.0
+      duration: 0.55
+      easing: ease_out_cubic
+
+  # Palavra "FEMINISMO" entrando exatamente no timestamp 3.98s do áudio
+  - type: text
+    id: titulo_feminismo
+    x: 0.50
+    y: 0.125
+    anchor: center
+    content: "FEMINISMO"
+    font: Oswald-Bold
+    size: 132
+    letter_spacing: 5.0
+    color: "#111111"
+    enter:
+      effect: pop
+      start: 3.94
+      duration: 0.24
+      easing: ease_out_back

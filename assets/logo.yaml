@@ -1,0 +1,52 @@
+# Logo oficial 1:1 do mauri — gerada usando o próprio motor mauri!
+video:
+  width: 1024
+  height: 1024
+  fps: 30
+  duration: 1.0
+
+theme:
+  preset: paper_light
+  background: "#F4F2EC"
+  grid:
+    enabled: true
+    spacing: 48
+    color: "#7A7870"
+    opacity: 0.12
+  grain:
+    enabled: true
+    intensity: 0.028
+  vignette:
+    enabled: true
+    strength: 0.28
+
+camera:
+  motion: static
+
+elements:
+  # Símbolo geométrico minimalista M + keyframe vermelho
+  - type: svg
+    id: mark
+    x: 0.50
+    y: 0.43
+    anchor: center
+    src: logo_mark.svg
+    width: 520
+    shadow:
+      enabled: true
+      dx: 0
+      dy: 14
+      blur: 24
+      opacity: 0.16
+
+  # Wordmark limpo em Oswald Bold
+  - type: text
+    id: wordmark
+    x: 0.50
+    y: 0.785
+    anchor: center
+    content: "MAURI"
+    font: Oswald-Bold
+    size: 112
+    letter_spacing: 18.0
+    color: "#18181A"

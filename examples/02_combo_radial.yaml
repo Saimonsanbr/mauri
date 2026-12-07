@@ -1,0 +1,61 @@
+# Exemplo 2: Composição radial de cards com ícones (inspirado em video_motion_2)
+video:
+  width: 1920
+  height: 1080
+  fps: 60
+  duration: 4.0
+
+theme:
+  preset: paper_dark_red
+  grid:
+    enabled: true
+    spacing: 32
+    opacity: 0.055
+  grain:
+    enabled: true
+    intensity: 0.04
+  vignette:
+    enabled: true
+    strength: 0.72
+
+camera:
+  motion: slow_zoom_in
+  amount: 0.05
+
+elements:
+  - type: radial_layout
+    id: combo_hexagono
+    x: 0.50
+    y: 0.50
+    anchor: center
+    radius_orbit: 295
+    start_angle: -90
+    card_size: 185
+    card_radius: 32
+    stagger: 0.28
+    item_duration: 0.45
+    item_easing: ease_out_back
+    shadow:
+      enabled: true
+      dx: 0
+      dy: 14
+      blur: 24
+      opacity: 0.42
+    enter:
+      effect: pop
+      start: 0.2
+      duration: 0.4
+    items:
+      - { icon: "builtin:nose", icon_size: 118, bg_color: "#F3F2EE" }
+      - { icon: "builtin:eye", icon_size: 118, bg_color: "#F3F2EE" }
+      - { icon: "builtin:jaw", icon_size: 118, bg_color: "#F3F2EE" }
+      - { icon: "builtin:legs", icon_size: 118, bg_color: "#F3F2EE" }
+      - { icon: "builtin:pill", icon_size: 118, bg_color: "#F3F2EE" }
+      - { icon: "builtin:syringe", icon_size: 118, bg_color: "#F3F2EE" }
+    center_item:
+      icon: "builtin:crown"
+      icon_size: 105
+      icon_tint: "#4A0B0F"
+      bg_color: "#9E2A31"
+      opacity: 0.72
+    center_start: 2.15

@@ -1,0 +1,72 @@
+<p align="center">
+  <img src="assets/logo.png" alt="mauri logo" width="180" />
+</p>
+
+# mauri
+
+> **Projeto de estudo** — Motor e CLI nativo de motion graphics em **Python + `skia-python` + FFmpeg**, criado especificamente para dar a **agentes de IA** a capacidade de gerar animações editoriais sem Chromium, navegador headless nem dependências pesadas.
+
+## Por que o `mauri` existe?
+Ferramentas de vídeo programático baseadas em web (HTML/React + Puppeteer/Chromium) consomem muita RAM, demoram para renderizar e abrem espaço para quebras de layout quando geradas por LLMs.
+
+O `mauri` troca o navegador por um **pipeline 100% nativo**:
+1. **Cena declarativa (YAML/JSON)** validada por Pydantic.
+2. **Motor 2D nativo (Google Skia)** rasterizando frames em paralelo na CPU com fundo pré-assado em cache.
+3. **Pipe direto pro FFmpeg** (aceleração de hardware `h264_videotoolbox` no macOS ou canal alpha `ProRes 4444` / `VP9`).
+
+## Fluxo pensado para Agentes de IA
+
+```text
+YAML/JSON  ->  mauri check  ->  mauri preview --smart  ->  mauri render
+               (geometria)      (contact sheet em <1s)     (MP4 / Alpha + Áudio)
+```
+
+- **`mauri check`**: valida matematicamente *clipping*, invasão de *safe area* e sobreposições em milissegundos.
+- **`mauri preview --smart`**: escolhe automaticamente os timestamps mais importantes da timeline e monta um contact-sheet PNG em menos de 1 segundo para o agente revisar visualmente.
+- **`mauri render`**: renderiza o vídeo inteiro ou apenas um trecho (`--from / --to`), com suporte a áudio (`--audio`) e fundo transparente (`--alpha`).
+
+## Modos de Criação
+
+Veja detalhes completos em [`STYLE_GUIDE.md`](STYLE_GUIDE.md):
+
+1. **`motion_puro`** — SVGs, formas geométricas e texto mínimo (ou nenhum), sobre fundo branco/papel (`paper_light`) ou vermelho escuro (`paper_dark_red`):
+   - `examples/01_proporcao.yaml` — Grade de pictogramas em cascata
+   - `examples/02_combo_radial.yaml` — Cards com ícones SVG em layout radial
+   - `examples/03_tamanhos_tag.yaml` — Ilustração vetorial + etiqueta com pivô + chips com risco diagonal
+2. **`motion_imagem`** — Uma ou mais imagens recortadas (PNG sem fundo, geradas por IA como padrão ou fotos reais) com movimento, textura/linhas leves e texto pontual sincronizado com áudio:
+   - `examples/04_feminismo_collage.yaml` — Colagem editorial com `scanlines` e palavra-chave sincronizada com narração
+
+## Instalação & Uso Rápido
+
+Requer **Python 3.12+**, [`uv`](https://docs.astral.sh/uv/) e `ffmpeg`.
+
+```bash
+uv sync
+
+# 1. Checar geometria e timeline
+uv run mauri check examples/01_proporcao.yaml
+
+# 2. Gerar contact-sheet inteligente (<1s)
+uv run mauri preview examples/01_proporcao.yaml -o out/preview.png --frames 6
+
+# 3. Renderizar vídeo 1080p @ 60fps
+uv run mauri render examples/01_proporcao.yaml -o out/01_proporcao.mp4
+
+# 4. Renderizar apenas um trecho com áudio sincronizado
+uv run mauri render examples/04_feminismo_collage.yaml -o out/04_final.mp4 --audio audio.m4a
+
+# 5. Exportar overlay com fundo transparente
+uv run mauri render cena_overlay.yaml -o out/overlay.mov --alpha
+
+# 6. Consultar temas, fontes, ícones embutidos e JSON Schema
+uv run mauri schema
+```
+
+## Fontes embutidas
+- **Oswald** (`Oswald-Bold`, `Oswald-Medium`) — títulos e números de impacto
+- **Montserrat** (`Montserrat-Regular`, `Montserrat-SemiBold`, `Montserrat-Bold`) — legendas e badges mínimos
+
+## Próximos passos (Roadmap)
+- Integração direta com APIs de geração de imagem (ex.: `gpt-image-1` via `.env`) + recorte automático de fundo no modo `motion_imagem`.
+- Cache de DOM SVG por worker para renderização acima de tempo real.
+- Skill dedicada para agentes de IA criarem e revisarem cenas automaticamente.
