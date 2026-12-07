@@ -1,0 +1,258 @@
+# Diagrama animado criado pelo próprio mauri explicando o fluxo motion_imagem
+video:
+  width: 1920
+  height: 1080
+  fps: 60
+  duration: 5.5
+
+theme:
+  preset: paper_light
+  background: "#F4F2EC"
+  grid:
+    enabled: true
+    spacing: 36
+    opacity: 0.11
+  grain:
+    enabled: true
+    intensity: 0.028
+  vignette:
+    enabled: true
+    strength: 0.30
+
+camera:
+  motion: slow_zoom_in
+  amount: 0.035
+
+elements:
+  # Título curto no topo
+  - type: rich_text
+    id: titulo
+    x: 0.50
+    y: 0.17
+    anchor: center
+    font: Oswald-Bold
+    size: 96
+    letter_spacing: 3.0
+    segments:
+      - { text: "FLUXO ", color: "#18181A" }
+      - { text: "MOTION_IMAGEM", color: "#D32F2F" }
+    enter:
+      effect: fade_down
+      start: 0.0
+      duration: 0.45
+      easing: ease_out_cubic
+
+  # Etapa 1: Gerador de Imagem (Workers AI / outros)
+  - type: card
+    id: step_1
+    x: 0.14
+    y: 0.52
+    anchor: center
+    width: 260
+    height: 260
+    radius: 30
+    bg_color: "#FAF9F5"
+    border_color: "#D8D5CC"
+    border_width: 2.0
+    icon: ../assets/flow_icons/ai_cloud.svg
+    icon_size: 130
+    shadow:
+      enabled: true
+      dx: 0
+      dy: 12
+      blur: 22
+      opacity: 0.16
+    enter:
+      effect: pop
+      start: 0.45
+      duration: 0.45
+      easing: ease_out_back
+
+  - type: text
+    id: lbl_1
+    x: 0.14
+    y: 0.70
+    anchor: center
+    content: "WORKERS AI / IA"
+    font: Montserrat-Bold
+    size: 22
+    letter_spacing: 2.0
+    color: "#18181A"
+    enter:
+      effect: fade
+      start: 0.65
+      duration: 0.35
+
+  # Seta 1 -> 2
+  - type: shape
+    id: arrow_1
+    x: 0.222
+    y: 0.52
+    anchor: left_center
+    shape: arrow
+    width: 112
+    height: 0
+    stroke: "#D32F2F"
+    stroke_width: 5.5
+    enter:
+      effect: draw
+      start: 1.05
+      duration: 0.38
+      easing: ease_out_cubic
+
+  # Etapa 2: Chroma-Key / PNG transparente
+  - type: card
+    id: step_2
+    x: 0.38
+    y: 0.52
+    anchor: center
+    width: 260
+    height: 260
+    radius: 30
+    bg_color: "#FAF9F5"
+    border_color: "#D8D5CC"
+    border_width: 2.0
+    icon: ../assets/flow_icons/chroma_cutout.svg
+    icon_size: 128
+    shadow:
+      enabled: true
+      dx: 0
+      dy: 12
+      blur: 22
+      opacity: 0.16
+    enter:
+      effect: pop
+      start: 1.40
+      duration: 0.45
+      easing: ease_out_back
+
+  - type: text
+    id: lbl_2
+    x: 0.38
+    y: 0.70
+    anchor: center
+    content: "CHROMA-KEY PNG"
+    font: Montserrat-Bold
+    size: 22
+    letter_spacing: 2.0
+    color: "#18181A"
+    enter:
+      effect: fade
+      start: 1.60
+      duration: 0.35
+
+  # Seta 2 -> 3
+  - type: shape
+    id: arrow_2
+    x: 0.462
+    y: 0.52
+    anchor: left_center
+    shape: arrow
+    width: 112
+    height: 0
+    stroke: "#D32F2F"
+    stroke_width: 5.5
+    enter:
+      effect: draw
+      start: 2.00
+      duration: 0.38
+      easing: ease_out_cubic
+
+  # Etapa 3: Motor mauri (Skia + FFmpeg)
+  - type: card
+    id: step_3
+    x: 0.62
+    y: 0.52
+    anchor: center
+    width: 260
+    height: 260
+    radius: 30
+    bg_color: "#FAF9F5"
+    border_color: "#D32F2F"
+    border_width: 3.5
+    icon: ../assets/logo_mark.svg
+    icon_size: 138
+    shadow:
+      enabled: true
+      dx: 0
+      dy: 12
+      blur: 22
+      opacity: 0.18
+    enter:
+      effect: pop
+      start: 2.35
+      duration: 0.45
+      easing: ease_out_back
+
+  - type: text
+    id: lbl_3
+    x: 0.62
+    y: 0.70
+    anchor: center
+    content: "MAURI · SKIA"
+    font: Montserrat-Bold
+    size: 22
+    letter_spacing: 2.0
+    color: "#D32F2F"
+    enter:
+      effect: fade
+      start: 2.55
+      duration: 0.35
+
+  # Seta 3 -> 4
+  - type: shape
+    id: arrow_3
+    x: 0.702
+    y: 0.52
+    anchor: left_center
+    shape: arrow
+    width: 112
+    height: 0
+    stroke: "#D32F2F"
+    stroke_width: 5.5
+    enter:
+      effect: draw
+      start: 2.95
+      duration: 0.38
+      easing: ease_out_cubic
+
+  # Etapa 4: Vídeo Editorial Final
+  - type: card
+    id: step_4
+    x: 0.86
+    y: 0.52
+    anchor: center
+    width: 260
+    height: 260
+    radius: 30
+    bg_color: "#FAF9F5"
+    border_color: "#D8D5CC"
+    border_width: 2.0
+    icon: ../assets/flow_icons/video_final.svg
+    icon_size: 132
+    shadow:
+      enabled: true
+      dx: 0
+      dy: 12
+      blur: 22
+      opacity: 0.16
+    enter:
+      effect: pop
+      start: 3.30
+      duration: 0.45
+      easing: ease_out_back
+
+  - type: text
+    id: lbl_4
+    x: 0.86
+    y: 0.70
+    anchor: center
+    content: "EDITORIAL 1080P60"
+    font: Montserrat-Bold
+    size: 22
+    letter_spacing: 2.0
+    color: "#18181A"
+    enter:
+      effect: fade
+      start: 3.50
+      duration: 0.35

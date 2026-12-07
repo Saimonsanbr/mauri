@@ -79,6 +79,23 @@ Veja detalhes completos em [`STYLE_GUIDE.md`](STYLE_GUIDE.md):
 2. **`motion_imagem`** — Uma ou mais imagens recortadas (PNG sem fundo, geradas por IA como padrão ou fotos reais) com movimento, textura/linhas leves e texto pontual sincronizado com áudio:
    - `examples/04_feminismo_collage.yaml` — Colagem editorial com `scanlines` e palavra-chave sincronizada com narração
 
+## Fluxo `motion_imagem` (Cloudflare Workers AI & outros fornecedores)
+
+O `mauri` **não** acopla provedores de geração de imagem dentro do CLI — ele permanece enxuto e focado em renderização nativa. Para criar cenas no modo `motion_imagem`, o agente de IA pluga qualquer gerador de imagem externo (como **Cloudflare Workers AI** usando `@cf/leonardo/lucid-origin` ou `@cf/black-forest-labs/flux-1-schnell`, ou futuramente **OpenAI `gpt-image-1`** via `.env`):
+
+<p align="center">
+  <img src="assets/demos/fluxo_motion_imagem.gif" alt="Fluxo motion_imagem — Workers AI / IA -> Chroma-Key PNG -> mauri -> Vídeo Editorial" width="640" />
+</p>
+
+*(Diagrama acima gerado pelo próprio `mauri` em [`examples/05_fluxo_motion_imagem.yaml`](examples/05_fluxo_motion_imagem.yaml).)*
+
+1. **Geração em fundo verde (`#00FF00`):** o agente chama um gerador externo (ex.: um Worker próprio na Cloudflare com Workers AI ou API de outro fornecedor) pedindo o assunto centralizado sobre fundo verde chapado (*chroma-key*), sem verde nas roupas/objetos.
+2. **Recorte automático (*chroma-key* + *despill*):** um script rápido em Python (`numpy` + `Pillow`) remove o fundo verde, limpa qualquer resíduo de cor nas bordas e salva o PNG transparente (`RGBA`) já com *tight crop*.
+3. **Composição no `mauri`:** o YAML referencia o PNG via `type: image` (com `shadow`, `scanlines` ou `grid`, câmera *slow zoom-in* e texto curto sincronizado com áudio via `faster-whisper`).
+4. **Validação & Render:** o agente roda `mauri check` → `mauri preview --smart` → `mauri render --audio`. Em testes reais com Workers AI (`lucid-origin`), o ciclo inteiro (gerar imagem + recortar + renderizar 1080p/60fps) leva **~11 a 15 segundos**.
+
+---
+
 ## Instalação & Uso Rápido
 
 Requer **Python 3.12+**, [`uv`](https://docs.astral.sh/uv/) e `ffmpeg`.

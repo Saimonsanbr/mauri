@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Chroma-key cutout frame (dashed green square -> clean portrait silhouette) -->
+  <rect x="16" y="16" width="68" height="68" rx="12" fill="none" stroke="#2E9E4F" stroke-width="4.5" stroke-dasharray="9,6"/>
+  <circle cx="50" cy="39" r="11" fill="#18181A"/>
+  <path d="M30 74 C30 58 70 58 70 74 Z" fill="#18181A"/>
+</svg>

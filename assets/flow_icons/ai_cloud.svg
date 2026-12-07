@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Cloud / AI image generator -->
+  <path d="M28 70 L72 70 C81 70 88 63 88 54 C88 46 82 39 74 38 C71 26 60 18 47 18 C32 18 20 29 20 44 C13 46 10 52 10 58 C10 65 16 70 28 70 Z" fill="none" stroke="#18181A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Sparkle inside -->
+  <path d="M50 34 L53 45 L64 48 L53 51 L50 62 L47 51 L36 48 L47 45 Z" fill="#D32F2F"/>
+</svg>
