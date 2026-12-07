@@ -110,6 +110,6 @@ uv run mauri schema
 - **Montserrat** (`Montserrat-Regular`, `Montserrat-SemiBold`, `Montserrat-Bold`) — legendas e badges mínimos
 
 ## Próximos passos (Roadmap)
-- Integração direta com APIs de geração de imagem (ex.: `gpt-image-1` via `.env`) + recorte automático de fundo no modo `motion_imagem`.
+- Documentar e manter exemplos de integração externa para agentes de IA no modo `motion_imagem` (geradores de imagem externos + chroma-key/recorte para PNG transparente, sem acoplar provedores ao CLI do `mauri`).
 - Cache de DOM SVG por worker para renderização acima de tempo real.
-- Skill dedicada para agentes de IA criarem e revisarem cenas automaticamente.
+- Guias/skills para agentes de IA criarem e revisarem cenas automaticamente usando `check` + `preview --smart`.

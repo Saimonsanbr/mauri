@@ -23,6 +23,12 @@ Animações feitas **100% com SVGs, formas geométricas e código declarativo**,
   - `examples/03_tamanhos_tag.yaml` — Ilustração SVG + etiqueta com pivô de balanço + chips com mudança de estado e risco diagonal (`paper_light`).
 
 ### 2. `motion_imagem`
-Animações centradas em **uma (ou mais) imagem recortada sem fundo (PNG transparente)** — gerada por IA (padrão, preparado para `gpt-image-1`) ou foto real — combinada com textura/linhas sutis, câmera viva e, quando fizer sentido, uma palavra-chave sincronizada com o áudio.
+Animações centradas em **uma (ou mais) imagem recortada sem fundo (PNG transparente)** — gerada por IA (padrão) ou foto real — combinada com textura/linhas sutis, câmera viva e, quando fizer sentido, uma palavra-chave sincronizada com o áudio.
 - **Referência incluída:**
   - `examples/04_feminismo_collage.yaml` — Retrato editorial recortado sem fundo + `scanlines` sutis sobre fundo off-white levemente amarelado + palavra `"FEMINISMO"` sincronizada ao milissegundo com o áudio via `faster-whisper`.
+
+#### Fluxo externo recomendado para Agentes de IA (sem acoplar ao CLI)
+O `mauri` **não** inclui comandos de geração de imagem no CLI — ele permanece enxuto e 100% focado em renderização nativa. Para criar cenas no modo `motion_imagem`, o agente de IA pode plugar qualquer gerador de imagens externo (OpenAI `gpt-image-1`, Workers AI, Flux, SDXL, etc.):
+1. **Gerar a imagem em fundo verde chapado (chroma-key `#00FF00`)**, pedindo ao modelo de imagem silhueta limpa, zero verde nas roupas/objetos e enquadramento centralizado.
+2. **Remover o fundo verde + *despill*** em um script Python rápido (`numpy` + `Pillow`), salvando o recorte final como PNG transparente (`RGBA`) com *tight crop*.
+3. **Referenciar o PNG no YAML** via elemento `type: image` (com `anchor: bottom_center`, `shadow: true` e `enter: scale`) e validar com `mauri check` + `mauri preview --smart` antes do `mauri render`.
