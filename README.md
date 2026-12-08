@@ -68,6 +68,24 @@ Imagem gerada por IA recortada em PNG transparente + linhas horizontais sutis (`
 
 ---
 
+### 4. Buraco Negro Desenhado à Mão — `whiteboard_sketch` *(experimento)*
+> **Aviso:** o `mauri` **não foi criado originalmente para fazer animações estilo whiteboard (desenho à mão)** — o foco dele é motion graphics editorial declarativo. Este experimento foi adicionado para mostrar que a mesma base nativa (**Python + `skia-python` + FFmpeg + recorte chroma-key**, zero Chromium) consegue ir além e renderizar cenas mais complexas.
+
+Traços vetoriais procedurais com textura de grafite pré-assada na geometria (zero *flicker*) + mão fotorrealista com antebraço longo gerada por IA e recortada em PNG transparente (`chroma-key` + *despill*), acompanhando os traços com inércia suave e sombra projetada dinâmica.
+
+<p align="center">
+  <img src="assets/demos/06_whiteboard_blackhole.gif" alt="Exemplo Buraco Negro Desenhado à Mão — whiteboard_sketch experimental" width="640" />
+</p>
+*(GIF acima em ~3× timelapse para visualização rápida no README; o MP4 final tem `36,4s` em 1080p @ 60fps.)*
+
+| Cena | Modo | Resolução | Frames | Preview (6 frames) | Render Final (MP4) | Velocidade |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`examples/whiteboard_blackhole/`](examples/whiteboard_blackhole/) | `whiteboard_sketch` *(exp.)* | 1920×1080 @ 60fps (`36.42s`) | 2.186 | **0,48s** | **89,07s** | **24,5 fps** (8 workers, CPU) |
+
+Veja o código completo e as instruções para criar outros vídeos no mesmo estilo em [`examples/whiteboard_blackhole/README.md`](examples/whiteboard_blackhole/README.md) e [`STYLE_GUIDE.md`](STYLE_GUIDE.md).
+
+---
+
 ## Modos de Criação
 
 Veja detalhes completos em [`STYLE_GUIDE.md`](STYLE_GUIDE.md):

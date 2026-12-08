@@ -32,3 +32,23 @@ O `mauri` **não** inclui comandos de geração de imagem no CLI — ele permane
 1. **Gerar a imagem em fundo verde chapado (chroma-key `#00FF00`)**, pedindo ao modelo de imagem silhueta limpa, zero verde nas roupas/objetos e enquadramento centralizado.
 2. **Remover o fundo verde + *despill*** em um script Python rápido (`numpy` + `Pillow`), salvando o recorte final como PNG transparente (`RGBA`) com *tight crop*.
 3. **Referenciar o PNG no YAML** via elemento `type: image` (com `anchor: bottom_center`, `shadow: true` e `enter: scale`) e validar com `mauri check` + `mauri preview --smart` antes do `mauri render`.
+
+---
+
+### 3. `whiteboard_sketch` *(Experimental — Desenho à Mão com Caneta Realista)*
+Embora o `mauri` não tenha sido projetado originalmente como ferramenta de whiteboard, o experimento em [`examples/whiteboard_blackhole/`](examples/whiteboard_blackhole/) documenta um estilo replicável sobre a mesma base (`skia-python` + `FFmpeg` + PNG recortado) para criar cenas desenhadas à mão de qualquer assunto (ciência, diagramas, mapas mentais, arquitetura, etc.).
+
+#### Regras do estilo `whiteboard_sketch`
+- **Fundo:** papel branco limpo (`#FCFCFA`) com micro-grão sutil pré-assado em cache (ou `--alpha` para sobrepor em edição).
+- **Traços sem *flicker*:** nunca aplicar `DiscretePathEffect` em tempo real sobre um path que cresce frame a frame. A irregularidade orgânica do lápis/nanquim deve ser **pré-assada uma única vez na geometria** (`build_skia_path`) antes de medir o comprimento com `skia.PathMeasure`.
+- **Hierarquia de traço e ordem de desenho:**
+  1. Contornos principais (`medium`, `1.9px`, `#222222`, opacidade `0.95`)
+  2. Linhas estruturais, grades e detalhes (`thin`, `1.3px`, `#222222`, opacidade `0.85`)
+  3. Rabiscos / hachuras densas (`scribble`, `2.2px`, `#181818`)
+  4. Elementos periféricos por último (estrelas, setas, anotações)
+- **Mão fotorrealista sem corte:** gerar a mão em enquadramento **16:9** com **antebraço bem longo** saindo pelo canto inferior direito sobre fundo verde chapado `#00FF00`, recortar com `cutout_hand.py` (*chroma-key* + *despill*) e calibrar `(tip_x, tip_y)` na ponta exata da caneta.
+- **Movimento humano (sem tremedeira):**
+  - Aceleração/desaceleração suave (`ease-in/out`) por traço.
+  - Em contornos longos, a ponta acompanha o traço de perto; em rabiscos e hachuras curtas (`< 34px` ou `scribble`), aplicar **inércia suave + *lookahead*** para a mão deslizar na direção geral sem vibrar.
+  - Sombra projetada dinâmica (`ImageFilters.Blur`) que se afasta e suaviza quando a caneta levanta entre traços distantes.
+- **Para testar outros temas:** basta duplicar `examples/whiteboard_blackhole/` e substituir apenas `build_all_strokes()` em `geometry.py`, reaproveitando 100% de `timeline.py`, `renderer.py`, `run.py` e `assets/hand.png`.
